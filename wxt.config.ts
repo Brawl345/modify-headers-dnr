@@ -4,7 +4,11 @@ import { defineConfig } from 'wxt';
 export default defineConfig({
   modules: ['@wxt-dev/module-vue'],
   srcDir: '.',
+  outDirTemplate: '{{browser}}{{modeSuffix}}',
   manifestVersion: 3,
+  webExt: {
+    disabled: process.env.NO_OPEN === '1',
+  },
   manifest: ({ mode }) => {
     const isDev = mode !== 'production';
     return {

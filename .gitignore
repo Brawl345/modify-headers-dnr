@@ -6,6 +6,6 @@
 *.crx
 *.xpi
 *.pem
-.idea/
 .DS_Store
+.idea/
 TODO.txt

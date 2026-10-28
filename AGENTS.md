@@ -26,16 +26,13 @@ Framework-free logic lives in `lib/`; Vue UI in `entrypoints/` + `components/`:
 - **`entrypoints/options/`**: rule overview. Rules render compact; "Edit" expands a card inline.
 - **`entrypoints/popup/`**: global enable/disable toggle + link to options.
 
-## Commands (npm + Node 20+)
+## Commands (npm + Node 22)
 
-- `npm run build`: Production build → `.output/chrome-mv3` (use this, never `dev` for verification)
-- `npm run build:firefox`: Firefox MV3 build → `.output/firefox-mv3`
-- `npm run lint:types`: `wxt prepare` + `vue-tsc` type checking
-- `npm run lint:code`: Biome linting (`format` to format)
-- `npm test`: Vitest unit tests
-- `npm run zip` / `zip:firefox`: Package the extension
-- `npm run dev` / `dev:firefox`: Launch in a browser (user runs manually)
-- `npm run release <version>`: Bump version, build zips, tag and push (no upload/signing)
+- `npm run dev` / `dev:firefox`: dev build that opens a browser (`NO_OPEN=1` skips the launch)
+- `npm run build` / `build:firefox`: production builds → `.output/{chrome,firefox}`
+- `npm run check`: types, Biome, tests and `web-ext lint`; run it after every change
+- `npm run format`: format with Biome
+- `npm run release -- <version>`: release, see README
 
 ## Internationalization
 

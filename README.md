@@ -10,16 +10,18 @@ Built with [WXT](https://wxt.dev) + Vue 3 (Manifest V3).
 
 ## Development
 
-1. `git clone ...`
-2. `npm ci`
-3. `npm run dev` (Chrome) or `npm run dev:firefox` (Firefox)
+```bash
+npm install
+npm run dev
+```
 
-Other commands:
+`npm run dev:firefox` starts Firefox instead. `npm run check` runs type checks, Biome, the tests and `web-ext lint`.
 
-- `npm run build` / `build:firefox` — production build into `.output/`
-- `npm run zip` / `zip:firefox` — package for the store
-- `npm run lint:types`, `npm run lint:code`, `npm test`
-- `npm run release <version>` — bump version, build zips (no upload), tag and push
+## Release
+
+Write the changes under `## Unreleased` in `CHANGES.md`, then run `npm run release -- <version>`. `npm run release -- --dry-run <version>` builds the packages into `output/` without committing anything.
+
+The release zips the extension for AMO and the Chrome Web Store (plus the sources zip AMO asks for), pushes the commit and tag and creates a GitHub release with the zips. AMO rebuilds the sources with `npm run build-for-amo`.
 
 ## Screenshots
 
