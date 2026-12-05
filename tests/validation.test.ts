@@ -30,43 +30,30 @@ describe('validateRule', () => {
   });
 
   it('flags a blank filter', () => {
-    expect(validateRule(baseRule({ filter: '  ' })).filter).toBe(
-      'errFilterRequired',
-    );
+    expect(validateRule(baseRule({ filter: '  ' })).filter).toBe('errFilterRequired');
   });
 
   it('flags an invalid regex filter', () => {
-    expect(validateRule(baseRule({ filter: '[' })).filter).toBe(
-      'errFilterInvalid',
-    );
+    expect(validateRule(baseRule({ filter: '[' })).filter).toBe('errFilterInvalid');
   });
 
   it('flags a blank field', () => {
-    expect(validateRule(baseRule({ field: '' })).field).toBe(
-      'errFieldRequired',
-    );
+    expect(validateRule(baseRule({ field: '' })).field).toBe('errFieldRequired');
   });
 
   it('requires a value for set but not for remove', () => {
-    expect(validateRule(baseRule({ value: '' })).value).toBe(
-      'errValueRequired',
-    );
+    expect(validateRule(baseRule({ value: '' })).value).toBe('errValueRequired');
     expect(
-      validateRule(baseRule({ operation: HeaderOperation.REMOVE, value: '' }))
-        .value,
+      validateRule(baseRule({ operation: HeaderOperation.REMOVE, value: '' })).value,
     ).toBeUndefined();
   });
 
   it('flags a priority below 1', () => {
-    expect(validateRule(baseRule({ priority: 0 })).priority).toBe(
-      'errPriorityTooLow',
-    );
+    expect(validateRule(baseRule({ priority: 0 })).priority).toBe('errPriorityTooLow');
   });
 
   it('flags empty applyOn and resourceTypes', () => {
-    expect(validateRule(baseRule({ applyOn: [] })).applyOn).toBe(
-      'errApplyOnRequired',
-    );
+    expect(validateRule(baseRule({ applyOn: [] })).applyOn).toBe('errApplyOnRequired');
     expect(validateRule(baseRule({ resourceTypes: [] })).resourceTypes).toBe(
       'errResourceTypesRequired',
     );
@@ -75,11 +62,7 @@ describe('validateRule', () => {
 
 describe('validateRules', () => {
   it('keys errors by rule index and skips valid rules', () => {
-    const errors = validateRules([
-      baseRule(),
-      baseRule({ field: '' }),
-      baseRule(),
-    ]);
+    const errors = validateRules([baseRule(), baseRule({ field: '' }), baseRule()]);
     expect(Object.keys(errors)).toEqual(['1']);
     expect(errors[1]?.field).toBe('errFieldRequired');
   });

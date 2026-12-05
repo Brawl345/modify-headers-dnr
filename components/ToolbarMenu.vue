@@ -129,7 +129,9 @@ onBeforeUnmount(() => {
 
 .menu-pop-enter-active,
 .menu-pop-leave-active {
-  transition: opacity 0.15s ease, transform 0.15s ease;
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease;
   transform-origin: top right;
 }
 

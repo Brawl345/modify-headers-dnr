@@ -61,9 +61,7 @@ export const validateRule = (rule: FilterRule): RuleError => {
 };
 
 // Returns a map of rule index → error for every rule that failed validation.
-export const validateRules = (
-  rules: FilterRule[],
-): Record<number, RuleError> => {
+export const validateRules = (rules: FilterRule[]): Record<number, RuleError> => {
   const errors: Record<number, RuleError> = {};
   rules.forEach((rule, index) => {
     const error = validateRule(rule);

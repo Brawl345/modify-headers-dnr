@@ -47,25 +47,15 @@ const sanitizeApplyOn = (value: unknown): ApplyOn[] => {
   if (!Array.isArray(value)) return [ApplyOn.REQUEST];
   const cleaned = [
     ...new Set(
-      value.filter(
-        (item): item is ApplyOn =>
-          typeof item === 'string' && validApplyOn.has(item),
-      ),
+      value.filter((item): item is ApplyOn => typeof item === 'string' && validApplyOn.has(item)),
     ),
   ];
   return cleaned.length > 0 ? cleaned : [ApplyOn.REQUEST];
 };
 
-const sanitizeResourceTypes = (
-  value: unknown,
-  fallback: string[],
-): string[] => {
+const sanitizeResourceTypes = (value: unknown, fallback: string[]): string[] => {
   if (!Array.isArray(value)) return fallback;
-  const cleaned = [
-    ...new Set(
-      value.filter((item): item is string => typeof item === 'string'),
-    ),
-  ];
+  const cleaned = [...new Set(value.filter((item): item is string => typeof item === 'string'))];
   return cleaned.length > 0 ? cleaned : fallback;
 };
 
@@ -87,9 +77,7 @@ const sanitizeRule = (raw: Record<string, unknown>): FilterRule => {
       ? (operation as FilterRule['operation'])
       : base.operation,
     priority:
-      typeof priority === 'number' &&
-      Number.isSafeInteger(priority) &&
-      priority >= 1
+      typeof priority === 'number' && Number.isSafeInteger(priority) && priority >= 1
         ? priority
         : base.priority,
     applyOn: sanitizeApplyOn(raw.applyOn),

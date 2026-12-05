@@ -7,7 +7,7 @@ This file provides guidance to LLMs when working with code in this repository.
 Chrome/Firefox web extension that modifies HTTP request and response headers via the
 [DeclarativeNetRequest](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/declarativeNetRequest)
 (DNR) API. TypeScript + Vue 3 (`<script setup>`, scoped styles), built with [WXT](https://wxt.dev) (Vite),
-linted/formatted with Biome, tested with Vitest. Manifest V3.
+linted with Oxlint, formatted with Oxfmt, tested with Vitest. Manifest V3.
 
 ## Architecture
 
@@ -30,8 +30,8 @@ Framework-free logic lives in `lib/`; Vue UI in `entrypoints/` + `components/`:
 
 - `npm run dev` / `dev:firefox`: dev build that opens a browser (`NO_OPEN=1` skips the launch)
 - `npm run build` / `build:firefox`: production builds → `.output/{chrome,firefox}`
-- `npm run check`: types, Biome, tests and `web-ext lint`; run it after every change
-- `npm run format`: format with Biome
+- `npm run check`: types, Oxlint, Oxfmt check, tests and `web-ext lint`; run it after every change
+- `npm run format`: format with Oxfmt
 - `npm run release -- <version>`: release, see README
 
 ## Internationalization

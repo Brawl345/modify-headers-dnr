@@ -15,7 +15,7 @@ npm install
 npm run dev
 ```
 
-`npm run dev:firefox` starts Firefox instead. `npm run check` runs type checks, Biome, the tests and `web-ext lint`.
+`npm run dev:firefox` starts Firefox instead. `npm run check` runs type checks, Oxlint, the formatting check, the tests and `web-ext lint`.
 
 ## Release
 
@@ -25,6 +25,6 @@ The release zips the extension for AMO and the Chrome Web Store (plus the source
 
 ## Screenshots
 
-![Screenshot](screenshot-chrome-1.png?raw=true "Screenshot")
+![Screenshot](screenshot-chrome-1.png?raw=true 'Screenshot')
 
-![Options](screenshot-chrome-2.png?raw=true "Options")
+![Options](screenshot-chrome-2.png?raw=true 'Options')

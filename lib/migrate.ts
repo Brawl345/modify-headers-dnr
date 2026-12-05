@@ -1,8 +1,4 @@
-import {
-  ACTION_TYPE_MODIFY_HEADERS,
-  type ApplyOn,
-  type Options,
-} from './types';
+import { ACTION_TYPE_MODIFY_HEADERS, type ApplyOn, type Options } from './types';
 
 // The current storage/export format. Bump this and add a migration step below
 // whenever the shape of FilterRule/Options changes.

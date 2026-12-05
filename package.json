@@ -1,21 +1,19 @@
 {
   "name": "modify-headers-dnr",
   "version": "3.1.0",
-  "description": "Modify request and response headers through the DeclarativeNetRequest API",
   "private": true,
-  "type": "module",
-  "author": "Brawl345",
+  "description": "Modify request and response headers through the DeclarativeNetRequest API",
+  "keywords": [
+    "browser",
+    "declarativenetrequest",
+    "http"
+  ],
   "license": "Unlicense",
+  "author": "Brawl345",
   "repository": {
     "url": "https://github.com/Brawl345/modify-headers-dnr"
   },
-  "release": {
-    "channel": "store",
-    "browsers": [
-      "chrome",
-      "firefox"
-    ]
-  },
+  "type": "module",
   "scripts": {
     "dev": "wxt",
     "dev:firefox": "wxt -b firefox",
@@ -25,42 +23,46 @@
     "zip": "wxt zip",
     "zip:firefox": "wxt zip -b firefox",
     "postinstall": "wxt prepare",
-    "check": "npm run lint:types && npm run lint:code && npm test && npm run lint:ext",
+    "check": "npm run lint:types && npm run lint:code && npm run lint:format && npm test && npm run lint:ext",
     "lint:types": "wxt prepare && vue-tsc --noEmit",
-    "lint:code": "biome lint",
-    "lint:code-fix": "biome lint --fix",
+    "lint:code": "oxlint",
+    "lint:code-fix": "oxlint --fix",
     "lint:ext": "npm run build:firefox && web-ext lint --no-config-discovery -s .output/firefox",
-    "format": "biome format --fix",
+    "format": "oxfmt",
     "test": "vitest run --passWithNoTests",
     "test:watch": "vitest",
-    "release": "tsx scripts/release.ts"
+    "release": "tsx scripts/release.ts",
+    "lint:format": "oxfmt --check"
   },
-  "keywords": [
-    "browser",
-    "http",
-    "declarativenetrequest"
-  ],
   "dependencies": {
     "sortablejs": "1.15.7",
     "vue": "3.5.35"
   },
-  "overrides": {
-    "tmp": ">=0.2.6",
-    "uuid": ">=11.1.1",
-    "shell-quote": ">=1.8.4"
-  },
   "devDependencies": {
-    "@biomejs/biome": "2.4.16",
     "@types/chrome": "0.1.43",
     "@types/sortablejs": "1.15.9",
     "@vue/test-utils": "2.4.11",
     "@wxt-dev/module-vue": "1.0.3",
     "happy-dom": "20.10.2",
+    "oxfmt": "0.81.0",
+    "oxlint": "1.96.0",
     "tsx": "4.22.4",
     "typescript": "6.0.3",
     "vitest": "4.1.8",
     "vue-tsc": "3.3.4",
     "web-ext": "10.8.0",
     "wxt": "0.20.26"
+  },
+  "overrides": {
+    "shell-quote": ">=1.8.4",
+    "tmp": ">=0.2.6",
+    "uuid": ">=11.1.1"
+  },
+  "release": {
+    "channel": "store",
+    "browsers": [
+      "chrome",
+      "firefox"
+    ]
   }
 }

@@ -21,9 +21,7 @@ const emit = defineEmits<{
 
 const applyOnOptions = Object.entries(ApplyOn) as [string, ApplyOn][];
 
-const hasError = computed(
-  () => !!props.error && Object.keys(props.error).length > 0,
-);
+const hasError = computed(() => !!props.error && Object.keys(props.error).length > 0);
 
 const operationLabel = computed(() => {
   switch (props.rule.operation) {
@@ -98,10 +96,9 @@ onBeforeUnmount(() => clearTimeout(removeTimer));
       <div class="summary-main">
         <div class="header-line">
           <span class="field">{{ rule.field || t('summaryNoField') }}</span>
-          <span
-            v-if="rule.operation !== HeaderOperation.REMOVE && rule.value"
-            class="value"
-          >: {{ rule.value }}</span>
+          <span v-if="rule.operation !== HeaderOperation.REMOVE && rule.value" class="value"
+            >: {{ rule.value }}</span
+          >
         </div>
         <span class="filter">{{ rule.filter || t('summaryNoFilter') }}</span>
       </div>
@@ -117,12 +114,7 @@ onBeforeUnmount(() => clearTimeout(removeTimer));
       <span v-if="hasError" class="error-dot" :title="t('summaryHasErrors')">!</span>
 
       <div class="summary-actions" @click.stop>
-        <button
-          type="button"
-          class="btn btn-sm"
-          :aria-expanded="open"
-          @click="emit('toggle')"
-        >
+        <button type="button" class="btn btn-sm" :aria-expanded="open" @click="emit('toggle')">
           {{ open ? t('optionDone') : t('optionEdit') }}
         </button>
         <button
@@ -130,7 +122,9 @@ onBeforeUnmount(() => clearTimeout(removeTimer));
           class="btn btn-sm btn-icon"
           :title="t('optionDuplicate')"
           @click="emit('duplicate')"
-        ><Icon name="clone" /></button>
+        >
+          <Icon name="clone" />
+        </button>
         <button
           type="button"
           class="btn btn-sm"

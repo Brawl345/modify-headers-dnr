@@ -15,9 +15,7 @@ const sections = [
   },
   {
     title: 'optionAction',
-    body: isFirefox
-      ? ['optionActionHelp']
-      : ['optionActionHelp', 'optionActionChromeHelp'],
+    body: isFirefox ? ['optionActionHelp'] : ['optionActionHelp', 'optionActionChromeHelp'],
     href: 'https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/declarativeNetRequest/ModifyHeaderInfo',
   },
   {
@@ -43,11 +41,24 @@ const sections = [
       <div class="dialog" role="dialog" aria-modal="true">
         <header class="dialog-head">
           <h2>{{ t('optionHelp') }}</h2>
-          <button type="button" class="btn btn-icon" :aria-label="t('optionHelpClose')" @click="emit('close')"><Icon name="xmark" /></button>
+          <button
+            type="button"
+            class="btn btn-icon"
+            :aria-label="t('optionHelpClose')"
+            @click="emit('close')"
+          >
+            <Icon name="xmark" />
+          </button>
         </header>
         <div class="dialog-body">
           <section v-for="section in sections" :key="section.title">
-            <a v-if="section.href" :href="section.href" target="_blank" rel="noopener" class="section-title">
+            <a
+              v-if="section.href"
+              :href="section.href"
+              target="_blank"
+              rel="noopener"
+              class="section-title"
+            >
               {{ t(section.title) }}
             </a>
             <h3 v-else class="section-title plain">{{ t(section.title) }}</h3>

@@ -60,10 +60,7 @@ async function doImport(): Promise<void> {
     const rules = parseImport(text);
     emit('import', { rules, replaceAll: replaceAll.value });
   } catch (err) {
-    error.value =
-      err instanceof ImportError
-        ? t(err.message)
-        : t('importErrorInvalidFile');
+    error.value = err instanceof ImportError ? t(err.message) : t('importErrorInvalidFile');
   } finally {
     busy.value = false;
   }
@@ -76,7 +73,14 @@ async function doImport(): Promise<void> {
       <div class="dialog" role="dialog" aria-modal="true">
         <header class="dialog-head">
           <h2>{{ t('importDialogTitle') }}</h2>
-          <button type="button" class="btn btn-icon" :aria-label="t('importCancel')" @click="emit('close')"><Icon name="xmark" /></button>
+          <button
+            type="button"
+            class="btn btn-icon"
+            :aria-label="t('importCancel')"
+            @click="emit('close')"
+          >
+            <Icon name="xmark" />
+          </button>
         </header>
 
         <div class="dialog-body">

@@ -82,7 +82,7 @@ describe('parseImport rejections', () => {
     const text = JSON.stringify({
       app: EXPORT_APP_ID,
       format: 3,
-      rules: new Array(MAX_IMPORT_RULES + 1).fill(baseRule()),
+      rules: Array.from({ length: MAX_IMPORT_RULES + 1 }, () => baseRule()),
     });
     expect(() => parseImport(text)).toThrowError('importErrorTooManyRules');
   });
@@ -143,9 +143,7 @@ describe('parseImport migration', () => {
     const text = JSON.stringify({
       app: EXPORT_APP_ID,
       format: 1,
-      rules: [
-        { filter: 'https://a/', field: 'F', value: 'v', applyOn: 'request' },
-      ],
+      rules: [{ filter: 'https://a/', field: 'F', value: 'v', applyOn: 'request' }],
     });
     const [rule] = parseImport(text);
     expect(rule?.resourceTypes).toEqual(['main_frame']);

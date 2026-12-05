@@ -23,10 +23,7 @@ const baseRule = (overrides: Partial<FilterRule> = {}): FilterRule => ({
 
 describe('constructNewRules', () => {
   it('skips disabled rules', () => {
-    const result = constructNewRules([
-      baseRule({ enabled: false }),
-      baseRule({ field: 'X-Keep' }),
-    ]);
+    const result = constructNewRules([baseRule({ enabled: false }), baseRule({ field: 'X-Keep' })]);
     expect(result).toHaveLength(1);
     expect(result[0]?.action.requestHeaders?.[0]?.header).toBe('X-Keep');
   });
@@ -37,25 +34,19 @@ describe('constructNewRules', () => {
   });
 
   it('builds request headers only when applied on request', () => {
-    const [rule] = constructNewRules([
-      baseRule({ applyOn: [ApplyOn.REQUEST] }),
-    ]);
+    const [rule] = constructNewRules([baseRule({ applyOn: [ApplyOn.REQUEST] })]);
     expect(rule?.action.requestHeaders).toBeDefined();
     expect(rule?.action.responseHeaders).toBeUndefined();
   });
 
   it('builds response headers only when applied on response', () => {
-    const [rule] = constructNewRules([
-      baseRule({ applyOn: [ApplyOn.RESPONSE] }),
-    ]);
+    const [rule] = constructNewRules([baseRule({ applyOn: [ApplyOn.RESPONSE] })]);
     expect(rule?.action.responseHeaders).toBeDefined();
     expect(rule?.action.requestHeaders).toBeUndefined();
   });
 
   it('builds both when applied on request and response', () => {
-    const [rule] = constructNewRules([
-      baseRule({ applyOn: [ApplyOn.REQUEST, ApplyOn.RESPONSE] }),
-    ]);
+    const [rule] = constructNewRules([baseRule({ applyOn: [ApplyOn.REQUEST, ApplyOn.RESPONSE] })]);
     expect(rule?.action.requestHeaders).toBeDefined();
     expect(rule?.action.responseHeaders).toBeDefined();
   });

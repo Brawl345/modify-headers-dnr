@@ -24,10 +24,8 @@ export default defineBackground(() => {
   });
 
   if (import.meta.env.DEV) {
-    browser.declarativeNetRequest.onRuleMatchedDebug?.addListener(
-      (matchedRule) => {
-        console.log('RULE MATCHED', matchedRule);
-      },
-    );
+    browser.declarativeNetRequest.onRuleMatchedDebug?.addListener((matchedRule) => {
+      console.log('RULE MATCHED', matchedRule);
+    });
   }
 });

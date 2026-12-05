@@ -1,14 +1,6 @@
 <script setup lang="ts">
 import Sortable from 'sortablejs';
-import {
-  nextTick,
-  onBeforeUnmount,
-  onMounted,
-  reactive,
-  ref,
-  toRaw,
-  watch,
-} from 'vue';
+import { nextTick, onBeforeUnmount, onMounted, reactive, ref, toRaw, watch } from 'vue';
 import HelpDialog from '../../components/HelpDialog.vue';
 import Icon from '../../components/Icon.vue';
 import ImportDialog from '../../components/ImportDialog.vue';
@@ -109,9 +101,7 @@ function onBeforeUnload(event: BeforeUnloadEvent): void {
 }
 
 onMounted(() => window.addEventListener('beforeunload', onBeforeUnload));
-onBeforeUnmount(() =>
-  window.removeEventListener('beforeunload', onBeforeUnload),
-);
+onBeforeUnmount(() => window.removeEventListener('beforeunload', onBeforeUnload));
 
 function show(text: string, kind: 'success' | 'error'): void {
   message.value = { text, kind };
@@ -184,10 +174,7 @@ function exportRules(): void {
 
 // Imported rules are loaded into the editor (not persisted directly) so the user
 // reviews them and Save runs the usual validation before anything is applied.
-function onImport(payload: {
-  rules: FilterRule[];
-  replaceAll: boolean;
-}): void {
+function onImport(payload: { rules: FilterRule[]; replaceAll: boolean }): void {
   const imported = payload.rules.map((rule) => ({ uid: nextUid(), rule }));
   if (payload.replaceAll) {
     openUids.clear();
@@ -273,11 +260,7 @@ async function save(): Promise<void> {
         {{ t('optionSave') }}
         <span v-if="dirty" class="change-dot" aria-hidden="true"></span>
       </button>
-      <ToolbarMenu
-        @export="exportRules"
-        @import="importOpen = true"
-        @help="helpOpen = true"
-      />
+      <ToolbarMenu @export="exportRules" @import="importOpen = true" @help="helpOpen = true" />
     </header>
 
     <main class="content">
@@ -305,16 +288,14 @@ async function save(): Promise<void> {
 
     <HelpDialog :open="helpOpen" @close="helpOpen = false" />
 
-    <ImportDialog
-      :open="importOpen"
-      @close="importOpen = false"
-      @import="onImport"
-    />
+    <ImportDialog :open="importOpen" @close="importOpen = false" @import="onImport" />
 
     <Transition name="toast">
       <div v-if="message" class="toast" :class="message.kind">
         {{ message.text }}
-        <button type="button" class="toast-close" @click="message = null"><Icon name="xmark" /></button>
+        <button type="button" class="toast-close" @click="message = null">
+          <Icon name="xmark" />
+        </button>
       </div>
     </Transition>
   </div>
@@ -459,7 +440,9 @@ async function save(): Promise<void> {
 
 .toast-enter-active,
 .toast-leave-active {
-  transition: opacity 0.25s ease, transform 0.25s ease;
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
 }
 
 .toast-enter-from,
@@ -470,7 +453,9 @@ async function save(): Promise<void> {
 
 .list-enter-active,
 .list-leave-active {
-  transition: opacity 0.25s ease, transform 0.25s ease;
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
 }
 
 .list-enter-from,

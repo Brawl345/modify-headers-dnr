@@ -4,8 +4,7 @@ export const HeaderOperation = {
   REMOVE: 'remove',
 } as const;
 
-export type HeaderOperationValue =
-  (typeof HeaderOperation)[keyof typeof HeaderOperation];
+export type HeaderOperationValue = (typeof HeaderOperation)[keyof typeof HeaderOperation];
 
 export const ACTION_TYPE_MODIFY_HEADERS = 'modifyHeaders';
 

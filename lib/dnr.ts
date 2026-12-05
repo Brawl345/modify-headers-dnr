@@ -1,15 +1,9 @@
 import { type Browser, browser } from 'wxt/browser';
-import {
-  ApplyOn,
-  type FilterRule,
-  HeaderOperation,
-  type Options,
-} from './types';
+import { ApplyOn, type FilterRule, HeaderOperation, type Options } from './types';
 
 type DnrRule = Browser.declarativeNetRequest.Rule;
 type ModifyHeaderInfo = Browser.declarativeNetRequest.ModifyHeaderInfo;
-type ResourceTypes =
-  Browser.declarativeNetRequest.RuleCondition['resourceTypes'];
+type ResourceTypes = Browser.declarativeNetRequest.RuleCondition['resourceTypes'];
 
 interface NativeDnr {
   ResourceType?: Record<string, string>;
@@ -38,9 +32,7 @@ export const validAppliesOn = new Set<string>(Object.values(ApplyOn));
 
 // Firefox lacks MAX_NUMBER_OF_UNSAFE_DYNAMIC_RULES.
 export const MAX_NUMBER_OF_RULES: number =
-  nativeDnr.MAX_NUMBER_OF_UNSAFE_DYNAMIC_RULES ??
-  nativeDnr.MAX_NUMBER_OF_DYNAMIC_RULES ??
-  5000;
+  nativeDnr.MAX_NUMBER_OF_UNSAFE_DYNAMIC_RULES ?? nativeDnr.MAX_NUMBER_OF_DYNAMIC_RULES ?? 5000;
 
 export const constructNewRules = (rules: FilterRule[]): DnrRule[] =>
   rules
@@ -50,8 +42,7 @@ export const constructNewRules = (rules: FilterRule[]): DnrRule[] =>
         {
           header: rule.field,
           operation: rule.operation,
-          value:
-            rule.operation === HeaderOperation.REMOVE ? undefined : rule.value,
+          value: rule.operation === HeaderOperation.REMOVE ? undefined : rule.value,
         },
       ];
 
@@ -64,20 +55,14 @@ export const constructNewRules = (rules: FilterRule[]): DnrRule[] =>
         priority: rule.priority,
         action: {
           type: rule.actionType,
-          requestHeaders: rule.applyOn.includes(ApplyOn.REQUEST)
-            ? headerInfo
-            : undefined,
-          responseHeaders: rule.applyOn.includes(ApplyOn.RESPONSE)
-            ? headerInfo
-            : undefined,
+          requestHeaders: rule.applyOn.includes(ApplyOn.REQUEST) ? headerInfo : undefined,
+          responseHeaders: rule.applyOn.includes(ApplyOn.RESPONSE) ? headerInfo : undefined,
         },
       } satisfies DnrRule;
     });
 
 export const applyRules = async (options: Options): Promise<void> => {
-  const oldRuleIds = (
-    await browser.declarativeNetRequest.getDynamicRules()
-  ).map((rule) => rule.id);
+  const oldRuleIds = (await browser.declarativeNetRequest.getDynamicRules()).map((rule) => rule.id);
 
   const newRules = options.enabled ? constructNewRules(options.rules) : [];
 
